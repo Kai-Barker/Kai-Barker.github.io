@@ -751,21 +751,44 @@ footer small{display:block;margin-top:64px;color:#B9B1CC;font-size:.85rem}
 </script>
 <script>
 // Press F to start/stop autoscrolling down the page (Esc also stops it).
+// At the bottom it pauses, fades out, jumps to the top, fades back in and keeps going.
 (function(){
-  var SPEED = 80; // pixels per second
-  var running = false, last = 0, pos = 0;
+  var SPEED = 80;        // pixels per second
+  var HOLD = 1500;       // ms to linger on the footer before looping
+  var FADE = 500;        // ms for each half of the fade
+  var running = false, looping = false, last = 0, pos = 0, timer = 0;
+  var veil = document.createElement('div');
+  veil.setAttribute('aria-hidden', 'true');
+  veil.style.cssText = 'position:fixed;inset:0;z-index:9999;pointer-events:none;background:var(--night);opacity:0;transition:opacity ' + FADE + 'ms ease';
+  document.body.appendChild(veil);
   function maxY(){ return document.documentElement.scrollHeight - window.innerHeight; }
   function step(now){
-    if (!running) return;
+    if (!running || looping) return;
     var dt = Math.min(now - last, 100) / 1000; last = now;
     pos = Math.min(pos + SPEED * dt, maxY());
     window.scrollTo({top: pos, behavior: 'instant'});
-    if (pos >= maxY()) { running = false; return; }
+    if (pos >= maxY()) { loop(); return; }
     requestAnimationFrame(step);
   }
+  function loop(){
+    looping = true;
+    timer = setTimeout(function(){
+      if (!running) { looping = false; return; }
+      veil.style.opacity = '1';
+      timer = setTimeout(function(){
+        pos = 0;
+        window.scrollTo({top: 0, behavior: 'instant'});
+        veil.style.opacity = '0';
+        looping = false;
+        if (running) { last = performance.now(); requestAnimationFrame(step); }
+      }, FADE);
+    }, HOLD);
+  }
   function start(){
-    if (window.scrollY >= maxY() - 1) window.scrollTo({top: 0, behavior: 'instant'});
-    running = true; pos = window.scrollY; last = performance.now();
+    running = true;
+    if (looping) return; // already mid-loop; it will carry on by itself
+    if (window.scrollY >= maxY() - 1) { loop(); return; }
+    pos = window.scrollY; last = performance.now();
     requestAnimationFrame(step);
   }
   window.addEventListener('keydown', function(e){
