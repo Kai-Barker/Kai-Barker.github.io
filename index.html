@@ -749,5 +749,35 @@ footer small{display:block;margin-top:64px;color:#B9B1CC;font-size:.85rem}
   if ('ResizeObserver' in window){ var ro = new ResizeObserver(function(){ setTops(); onScroll(); }); panels.forEach(function(p){ ro.observe(p); }); }
 })();
 </script>
+<script>
+// Press F to start/stop autoscrolling down the page (Esc also stops it).
+(function(){
+  var SPEED = 80; // pixels per second
+  var running = false, last = 0, pos = 0;
+  function maxY(){ return document.documentElement.scrollHeight - window.innerHeight; }
+  function step(now){
+    if (!running) return;
+    var dt = Math.min(now - last, 100) / 1000; last = now;
+    pos = Math.min(pos + SPEED * dt, maxY());
+    window.scrollTo({top: pos, behavior: 'instant'});
+    if (pos >= maxY()) { running = false; return; }
+    requestAnimationFrame(step);
+  }
+  function start(){
+    if (window.scrollY >= maxY() - 1) window.scrollTo({top: 0, behavior: 'instant'});
+    running = true; pos = window.scrollY; last = performance.now();
+    requestAnimationFrame(step);
+  }
+  window.addEventListener('keydown', function(e){
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'f' || e.key === 'F'){ e.preventDefault(); running ? (running = false) : start(); }
+    else if (e.key === 'Escape') running = false;
+  });
+  // If the user scrolls by hand while it's running, carry on from where they left off.
+  window.addEventListener('scroll', function(){ if (running && Math.abs(window.scrollY - pos) > 2) pos = window.scrollY; }, {passive:true});
+})();
+</script>
 </body>
 </html>
