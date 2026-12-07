@@ -105,7 +105,7 @@ export const education = [
   {
     title: 'BA in Creative Technologies (Interactive Development)',
     where: 'The Open Window, final year',
-    detail: 'Majoring in full-stack web, with game development (Unity, C#) and creative computing (IoT and electronics) alongside it. The degree is awarded once I complete a 40-hour internship.',
+    detail: 'Major: Interactive Development (full-stack web). Focus areas: Game Development (Unity, C#) and Creative Computing (IoT and electronics). The degree is awarded once I complete a 40-hour internship.',
   },
   {
     title: 'National Senior Certificate',
