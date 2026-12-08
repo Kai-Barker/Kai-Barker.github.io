@@ -160,7 +160,7 @@ export const gameJams: GameJam[] = [
     jam: 'GMTK Game Jam',
     year: '2026',
     theme: 'Count Down',
-    role: 'Programmer, in a team of four',
+    role: 'Programmer and UX designer, in a team of four',
     description: 'Stalk a victim through the city by queuing up your moves in advance. Hide in alleys, stay out of sight and don’t strike next to the police.',
     note: 'Built in two days. We ran out of time to submit it to the jam.',
     itch: 'https://nothim828288282.itch.io/to-be-decided-game-3',
