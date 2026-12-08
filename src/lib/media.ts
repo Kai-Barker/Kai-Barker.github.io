@@ -42,6 +42,9 @@ export function jamImage(file: string | undefined, name: string): Photo | undefi
   return entry && { src: entry.image.src, width: entry.image.width, height: entry.image.height, alt: `${name} screenshot` }
 }
 
+/** The photo of you in the About section: the first file in src/media/me/ */
+export const portrait = entries.find((e) => e.folder === 'me')?.image
+
 /** '2-wiring_motors.jpg' becomes 'wiring motors' */
 function readable(file: string) {
   return file.replace(/\.\w+$/, '').replace(/^\d+[-_ ]*/, '').replace(/[-_]+/g, ' ') || 'photo'

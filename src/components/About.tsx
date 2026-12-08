@@ -1,4 +1,5 @@
 import { education, recognition, type DisciplineInfo } from '../content/profile'
+import { portrait } from '../lib/media'
 import { disciplineOf, ViewLink } from '../lib/nav'
 import { Aurora, Panel } from './Panel'
 
@@ -8,7 +9,10 @@ export const About = ({ info }: { info: DisciplineInfo }) => (
     <dl className="skills">
       {info.skills.map((s) => <div key={s.group}><dt>{s.group}</dt><dd>{s.items}</dd></div>)}
     </dl>
-    <div className="about-grid">
+    <div className={portrait ? 'about-grid with-portrait' : 'about-grid'}>
+      {portrait && (
+        <img className="me" src={portrait.src} width={portrait.width} height={portrait.height} alt="Kai Barker" loading="lazy" />
+      )}
       <div>
         <h3>Awards and nominations</h3>
         <ul className="plainlist">

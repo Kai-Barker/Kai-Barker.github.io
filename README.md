@@ -31,6 +31,7 @@ npm run dev
 | --- | --- |
 | Online/offline, links, demo videos, captions, game jams, CV | `src/content/quick-edit.ts` |
 | Project photos | Drop `.jpg`, `.png` or `.webp` files into `src/media/<project>/` |
+| Photo of you | Replace the file in `src/media/me/` |
 | Project names and descriptions | `src/content/projects.ts` |
 | Intro, skills, awards, education | `src/content/profile.ts` |
 | Technical write-ups | `src/case-studies/` |
